@@ -1,0 +1,12 @@
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+let main = fs.readFileSync(path.join(root, 'build-data.js'), 'utf8');
+const hammer = fs.readFileSync(path.join(root, 'builds/evade-hammerdin.js'), 'utf8');
+const start = main.indexOf("  'evade-hammerdin':");
+const registryEnd = main.lastIndexOf('};');
+const closeBrace = main.lastIndexOf('  }', registryEnd);
+if (start < 0 || closeBrace < 0) throw new Error('markers not found');
+main = main.slice(0, start) + hammer.trim() + '\n' + main.slice(closeBrace);
+fs.writeFileSync(path.join(root, 'build-data.js'), main);
+console.log('replaced evade-hammerdin block');

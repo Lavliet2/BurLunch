@@ -1,1 +1,151 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Diablo IV — Когти ужаса | Dread Claws Warlock</title><link rel="stylesheet" href="styles.min.css"></head><body><div class="app-shell"><header class="hero"><div class="eyebrow">DIABLO IV · LORD OF HATRED · SEASON 14</div><div class="hero-row"><div><h1>Чернокнижник — <span>«Когти ужаса»</span></h1><p class="hero-sub">Dread Claws Warlock · Raxxanterax · локальная RU-шпаргалка</p></div><div class="hero-badges"><span class="badge badge-starter">Starter 900</span><span class="badge badge-mythic">Эпохальный Endgame</span><span class="badge">RU Client</span></div></div><div class="notice"><b>Важно:</b> названия предметов и умений приведены по русской локализации. Для добычи показано, что выгоднее: <b>фарм</b>, <b>Хорадримский куб</b> или оба способа.</div></header><nav class="tabs" aria-label="Разделы"><a href="#starter" class="tab is-active" data-tab="starter">Starter 900</a><a href="#endgame" class="tab" data-tab="endgame">Эпохальный</a><a href="#farm" class="tab" data-tab="farm">Где фармить</a><a href="#talisman" class="tab" data-tab="talisman">Печать + обереги</a><a href="#runes" class="tab" data-tab="runes">Руны + камни</a><a href="#loot" class="tab" data-tab="loot">Лут</a><a href="#path" class="tab" data-tab="path">Путь апгрейда</a></nav><main><section id="starter" class="panel" data-panel><div class="section-title"><div><span class="kicker starter">STARTER</span><h2>Комплект на 900 силы предмета</h2></div><p>Сначала закрываем механику билда и базы 900. Дорогие ресурсы вкладываем уже после этого.</p></div><div class="toolbar"><label class="search"><span>⌕</span><input id="starterSearch" type="search" placeholder="Найти слот, аспект или предмет…"></label><button class="ghost" id="clearStarter" type="button">Сбросить</button></div><div id="starterGrid" class="gear-grid"></div></section><section id="endgame" class="panel" data-panel><div class="section-title"><div><span class="kicker mythic">ENDGAME</span><h2>Эпохальный / Mythic — финальная версия</h2></div><p>Финальный вариант Raxx: Шутовской гребень, Мощь Тираэля, Кольцо беззвездных небес и эпохальная Литания сабель.</p></div><div id="endgameGrid" class="gear-grid"></div><div class="callout warning top-gap"><b>Сезон 14:</b> изготовленный в Кубе эпохальный предмет можно носить только <b>один</b>. Найденные в бою эпохальные предметы этим ограничением не связаны.</div></section><section id="farm" class="panel" data-panel><div class="section-title"><div><span class="kicker orange">FARM / CUBE</span><h2>Где брать всё для билда</h2></div><p>Коротко: куда телепортироваться, что фармить и когда Куб выгоднее обычного дропа.</p></div><div class="activity-legend" id="activityLegend"></div><div id="farmGrid" class="farm-grid"></div><article class="card top-gap"><h3>Маршрут фарма, если не хочется думать</h3><div id="farmRoute" class="route"></div></article></section><section id="talisman" class="panel" data-panel><div class="section-title"><div><span class="kicker purple">TALISMAN</span><h2>Печать и обереги</h2></div><p>Нам нужен полный комплект «Тени Хараша». Печать должна открыть максимум ячеек.</p></div><div class="split-grid"><article class="card seal-card"><div class="card-head"><span class="activity-symbol" aria-hidden="true">◈</span><div><h3>Печать</h3><p>Horadric Seal</p></div></div><div id="sealPriority"></div><div class="fine-print" id="sealCaveat"></div><div class="acquire-box" id="sealAcquire"></div></article><article class="card charm-card"><div class="card-head"><span class="activity-symbol" aria-hidden="true">✦</span><div><h3>Тень Хараша</h3><p>Harash's Shadow</p></div></div><div class="harash-pieces" id="harashPieces"></div><div class="setup-note" id="charmSetup"></div><div class="acquire-box" id="charmAcquire"></div></article></div><article class="card top-gap"><h3>Какие характеристики нужны на оберегах</h3><div id="charmPriority" class="priority-table"></div><div class="callout good" id="cubeNote"></div></article></section><section id="runes" class="panel" data-panel><div class="section-title"><div><span class="kicker blue">SOCKETS</span><h2>Руны и самоцветы</h2></div><p><b>Нужны обе пары.</b> Сначала собирай рунное слово с Темной тюрьмой, затем защитное с барьером.</p></div><div id="runeGrid" class="rune-grid"></div><article class="card top-gap"><div class="card-head"><span class="activity-symbol" aria-hidden="true">⌁</span><div><h3>Где фармить руны</h3><p>Лучший понятный маршрут</p></div></div><div id="runeFarm"></div></article><article class="card top-gap"><h3>Самоцветы по слотам</h3><div id="gemGrid" class="gem-grid"></div></article></section><section id="loot" class="panel" data-panel><div class="section-title"><div><span class="kicker green">LOOT</span><h2>Что оставлять, а что пылить</h2></div><p>Быстрая сортировка без чтения каждого предмета по десять минут.</p></div><div class="split-grid"><article class="card"><h3 class="green-text">✓ Оставлять</h3><ul id="keepList" class="check-list keep"></ul></article><article class="card"><h3 class="red-text">✕ Можно разбирать</h3><ul id="salvageList" class="check-list salvage"></ul></article></div></section><section id="path" class="panel" data-panel><div class="section-title"><div><span class="kicker orange">UPGRADE PATH</span><h2>Порядок развития</h2></div><p>Чтобы не потратить осколки Пандемония или хорошие базы не туда.</p></div><div id="progression" class="timeline"></div><article class="card top-gap"><h3>Самая короткая памятка</h3><div class="mini-columns"><div><div class="mini-title">Starter</div><pre id="starterMini"></pre></div><div><div class="mini-title mythic-text">Эпохальный</div><pre id="endgameMini"></pre></div></div></article></section></main><footer><div>Сборка: Raxxanterax · Season 14 · источники добычи сверены с Blizzard и актуальной базой Diablo IV.</div><div class="footer-small">Иконки активностей — локальные упрощённые SVG в стиле категорий Diablo IV; сайт не требует интернета для отображения.</div></footer></div><script src="build-data.min.js"></script><script src="app.min.js"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Diablo IV — Билды Season 14</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="eyebrow">DIABLO IV · LORD OF HATRED · SEASON 14</div>
+      <nav class="build-switcher" id="buildSwitcher" aria-label="Выбор билда"></nav>
+      <div class="hero-row">
+        <div>
+          <h1 id="heroTitle">Diablo IV</h1>
+          <p class="hero-sub" id="heroSub"></p>
+        </div>
+        <div class="hero-badges" id="heroBadges"></div>
+      </div>
+      <div class="notice">
+        <b>Важно:</b> названия предметов и умений приведены по русской локализации. Для добычи показано, что выгоднее: <b>фарм</b>, <b>Хорадримский куб</b> или оба способа.
+        Источник билда: <a id="heroSource" href="#" target="_blank" rel="noopener">Mobalytics</a>.
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Разделы">
+      <a href="#starter" class="tab is-active" data-tab="starter">Starter 900</a>
+      <a href="#endgame" class="tab" data-tab="endgame">Эпохальный</a>
+      <a href="#farm" class="tab" data-tab="farm">Где фармить</a>
+      <a href="#talisman" class="tab" data-tab="talisman">Печать + обереги</a>
+      <a href="#runes" class="tab" data-tab="runes">Руны + камни</a>
+      <a href="#loot" class="tab" data-tab="loot">Лут</a>
+      <a href="#path" class="tab" data-tab="path">Путь апгрейда</a>
+    </nav>
+
+    <main>
+      <section id="starter" class="panel" data-panel>
+        <div class="section-title">
+          <div><span class="kicker starter" id="starterKicker">STARTER</span><h2 id="starterTitle">Комплект на 900 силы предмета</h2></div>
+          <p id="starterDesc">Сначала закрываем механику билда и базы 900. Дорогие ресурсы вкладываем уже после этого.</p>
+        </div>
+        <div class="toolbar">
+          <label class="search"><span>⌕</span><input id="starterSearch" type="search" placeholder="Найти слот, аспект или предмет…"></label>
+          <button class="ghost" id="clearStarter" type="button">Сбросить</button>
+        </div>
+        <div id="starterGrid" class="gear-grid"></div>
+      </section>
+
+      <section id="endgame" class="panel" data-panel hidden>
+        <div class="section-title">
+          <div><span class="kicker mythic" id="endgameKicker">ENDGAME</span><h2 id="endgameTitle">Эпохальный / Mythic — финальная версия</h2></div>
+          <p id="endgameDesc">Финальный вариант с эпохальными уникалками и оптимальными аспектами под Torment 10+.</p>
+        </div>
+        <div id="endgameGrid" class="gear-grid"></div>
+        <div class="callout warning top-gap"><b>Сезон 14:</b> изготовленный в Кубе эпохальный предмет можно носить только <b>один</b>. Найденные в бою эпохальные предметы этим ограничением не связаны.</div>
+      </section>
+
+      <section id="farm" class="panel" data-panel hidden>
+        <div class="section-title">
+          <div><span class="kicker orange">FARM / CUBE</span><h2>Где брать всё для билда</h2></div>
+          <p>Коротко: куда телепортироваться, что фармить и когда Куб выгоднее обычного дропа.</p>
+        </div>
+        <div class="activity-legend" id="activityLegend"></div>
+        <div id="farmGrid" class="farm-grid"></div>
+        <article class="card top-gap">
+          <h3>Маршрут фарма, если не хочется думать</h3>
+          <div id="farmRoute" class="route"></div>
+        </article>
+      </section>
+
+      <section id="talisman" class="panel" data-panel hidden>
+        <div class="section-title">
+          <div><span class="kicker purple">TALISMAN</span><h2>Печать и обереги</h2></div>
+          <p>Нужен полный комплект оберегов. Печать должна открыть максимум ячеек.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card seal-card">
+            <div class="card-head"><span class="activity-symbol" aria-hidden="true">◈</span><div><h3>Печать</h3><p>Horadric Seal</p></div></div>
+            <div id="sealPriority"></div>
+            <div class="fine-print" id="sealCaveat"></div>
+            <div class="acquire-box" id="sealAcquire"></div>
+          </article>
+          <article class="card charm-card">
+            <div class="card-head"><span class="activity-symbol" aria-hidden="true">✦</span><div><h3 id="charmSetTitle">Комплект</h3><p id="charmSetEn"></p></div></div>
+            <div class="harash-pieces" id="harashPieces"></div>
+            <div class="setup-note" id="charmSetup"></div>
+            <div class="acquire-box" id="charmAcquire"></div>
+          </article>
+        </div>
+        <article class="card top-gap">
+          <h3>Какие характеристики нужны на оберегах</h3>
+          <div id="charmPriority" class="priority-table"></div>
+          <div class="callout good" id="cubeNote"></div>
+        </article>
+      </section>
+
+      <section id="runes" class="panel" data-panel hidden>
+        <div class="section-title">
+          <div><span class="kicker blue">SOCKETS</span><h2>Руны и самоцветы</h2></div>
+          <p><b>Нужны обе пары.</b> Сначала offensive-руны, затем защитная пара с барьером.</p>
+        </div>
+        <div id="runeGrid" class="rune-grid"></div>
+        <article class="card top-gap">
+          <div class="card-head"><span class="activity-symbol" aria-hidden="true">⌁</span><div><h3>Где фармить руны</h3><p>Лучший понятный маршрут</p></div></div>
+          <div id="runeFarm"></div>
+        </article>
+        <article class="card top-gap">
+          <h3>Самоцветы по слотам</h3>
+          <div id="gemGrid" class="gem-grid"></div>
+        </article>
+      </section>
+
+      <section id="loot" class="panel" data-panel hidden>
+        <div class="section-title">
+          <div><span class="kicker green">LOOT</span><h2>Что оставлять, а что пылить</h2></div>
+          <p>Быстрая сортировка без чтения каждого предмета по десять минут.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card"><h3 class="green-text">✓ Оставлять</h3><ul id="keepList" class="check-list keep"></ul></article>
+          <article class="card"><h3 class="red-text">✕ Можно разбирать</h3><ul id="salvageList" class="check-list salvage"></ul></article>
+        </div>
+      </section>
+
+      <section id="path" class="panel" data-panel hidden>
+        <div class="section-title">
+          <div><span class="kicker orange">UPGRADE PATH</span><h2>Порядок развития</h2></div>
+          <p>Чтобы не потратить осколки Пандемония или хорошие базы не туда.</p>
+        </div>
+        <div id="progression" class="timeline"></div>
+        <article class="card top-gap">
+          <h3>Самая короткая памятка</h3>
+          <div class="mini-columns">
+            <div><div class="mini-title">Starter</div><pre id="starterMini"></pre></div>
+            <div><div class="mini-title mythic-text">Эпохальный</div><pre id="endgameMini"></pre></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div>Season 14 · источники добычи сверены с Mobalytics, Blizzard и Wowhead.</div>
+      <div class="footer-small">Иконки предметов — локальные копии текстур с Wowhead (community CDN). Сайт работает офлайн после первой загрузки.</div>
+    </footer>
+  </div>
+
+  <script src="build-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
